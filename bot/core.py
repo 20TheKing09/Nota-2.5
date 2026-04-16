@@ -50,15 +50,14 @@ class NotaBot(commands.Bot):
             "bot.cogs.settings",
             "bot.cogs.moderation",
             "bot.cogs.channels_roles",
-            "bot.cogs.leveling",
+            "bot.cogs.leveling_v2",  # ⭐ NEW V2: With coin rewards on levelup
             "bot.cogs.welcome",
             "bot.cogs.logs",
-            "bot.cogs.masterlog",
             "bot.cogs.security",
             "bot.cogs.confession",
             "bot.cogs.autorole",
             "bot.cogs.utilities",
-            "bot.cogs.economy_v2",  # UPGRADED: Enhanced economy system
+            "bot.cogs.economy_v4",  # ⭐ COMPLETE REWRITE: V4 with all systems
             "bot.cogs.tickets",
             "bot.cogs.stats",
             "bot.cogs.games",
@@ -70,8 +69,8 @@ class NotaBot(commands.Bot):
             "bot.cogs.engagement",
             "bot.cogs.ai_features",
             "bot.cogs.owner",
-            # NEW V3.0 COGS
-            "bot.cogs.fun",        # Fun & Games
+            # ENHANCED COGS
+            "bot.cogs.fun_v2",      # ⭐ NEW V2: Massively expanded (20+ commands)
             "bot.cogs.serverutils", # Server utilities
         ]
         for ext in cogs:
