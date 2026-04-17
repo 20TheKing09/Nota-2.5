@@ -277,12 +277,15 @@ class ModerationCog(commands.Cog):
             )
             return
         
-        # Delete the specific warning
-        await self.bot.db.conn.execute(
-            "DELETE FROM warns WHERE id = ? AND guild_id = ? AND user_id = ?",
-            (warn_id, interaction.guild.id, member.id)
-        )
-        await self.bot.db.conn.commit()
+        # Delete the specific warning (use db method)
+        try:
+            await self.bot.db.remove_warn(interaction.guild.id, member.id, warn_id)
+        except Exception as e:
+            await interaction.response.send_message(
+                embed=err_embed("Error", f"Failed to remove warning: {e}"),
+                ephemeral=True,
+            )
+            return
         
         await interaction.response.send_message(
             embed=ok_embed("Warning Removed", f"Removed warning #{warn_id} from {member.mention}")

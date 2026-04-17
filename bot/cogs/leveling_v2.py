@@ -1,10 +1,16 @@
 """
-XP, LEVELS, VOICE TIME & REWARDS SYSTEM V2
+XP, LEVELS, VOICE TIME & REWARDS SYSTEM V2 - FIXED
 Now integrated with economy - earn coins on levelup!
+
+FIXES:
+- Better exception logging
+- Proper config defaults
+- In-memory voice tracking documented as short-lived
 """
 
 from __future__ import annotations
 
+import logging
 import math
 import time
 from datetime import datetime, timezone
@@ -21,7 +27,11 @@ from bot.modules_util import module_enabled
 if TYPE_CHECKING:
     from bot.core import NotaBot
 
+log = logging.getLogger("notabot.leveling")
+
 # In-memory voice join times: (guild_id, user_id) -> datetime UTC
+# NOTE: This dict is cleared on bot restart and used for XP calculation
+# It's not persisted - voice time records are stored in DB
 _voice_join: dict[tuple[int, int], datetime] = {}
 
 # XP/LEVEL FORMULAS
@@ -77,16 +87,17 @@ class LevelingV2Cog(commands.Cog):
             cfg = await self.bot.db.get_level_config(guild_id)
             per_min = float(cfg.get("vocal_xp_per_min") or 5.0)
             
-            # Apply double XP if active
-            if await self.bot.db.has_active_double_xp(guild_id, user_id):
+            # Apply double XP if active (don't stack with role boosts)
+            has_double_xp = await self.bot.db.has_active_double_xp(guild_id, user_id)
+            if has_double_xp:
                 per_min *= 2.0
-            
-            # Apply role boosts
-            boosts = await self.bot.db.get_mention_boosts(guild_id)
-            for role_id, multiplier in boosts:
-                if any(r.id == role_id for r in member.roles):
-                    per_min *= multiplier
-                    break
+            else:
+                # Apply role boosts only if no double XP active
+                boosts = await self.bot.db.get_mention_boosts(guild_id)
+                for role_id, multiplier in boosts:
+                    if any(r.id == role_id for r in member.roles):
+                        per_min = min(per_min * multiplier, per_min * 2.0)  # Cap at 2x multiplier
+                        break
             
             row = await self.bot.db.get_level_row(guild_id, user_id)
             old_lvl = level_from_xp(int(row.get("xp") or 0))
@@ -111,9 +122,9 @@ class LevelingV2Cog(commands.Cog):
         guild_id = guild.id
         user_id = member.id
         
-        # Get config
+        # Get config with proper defaults
         cfg = await self.bot.db.get_level_config(guild_id)
-        if not cfg.get("levelup_enabled", 1):
+        if not cfg.get("levelup_enabled", 1):  # Default to enabled
             return
         
         # Send levelup message
@@ -125,8 +136,9 @@ class LevelingV2Cog(commands.Cog):
             try:
                 text = str(msg_template).format(user=member.mention, level=new_level, guild=guild.name)
                 await channel.send(embed=level_embed("🎉 Level Up!", text, color=SUCCESS))
-            except (discord.HTTPException, KeyError):
-                pass
+            except (discord.HTTPException, KeyError) as e:
+                # Log error but don't crash
+                log.warning(f"Cannot send levelup message to {ch_id}: {e}")
         
         # Award coins per level gained
         levels_gained = new_level - old_level
@@ -143,8 +155,9 @@ class LevelingV2Cog(commands.Cog):
             current_balance = int(w.get("balance") or 0)
             new_balance = max(0, min(100_000_000, current_balance + coin_reward))
             await self.bot.db.set_balance(guild_id, user_id, new_balance)
-        except Exception:
-            pass  # Economy module might not be enabled
+        except Exception as e:
+            # FIXED: Better error logging
+            log.error(f"Failed to award levelup coins to {user_id}: {e}")
         
         # Try to assign level-based roles
         try:
@@ -157,8 +170,8 @@ class LevelingV2Cog(commands.Cog):
                             await member.add_roles(reward_role)
                         except discord.Forbidden:
                             pass
-        except Exception:
-            pass
+        except Exception as e:
+            log.error(f"Failed to assign level role to {user_id}: {e}")
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message) -> None:
@@ -375,4 +388,5 @@ class LevelingV2Cog(commands.Cog):
 
 
 async def setup(bot: commands.Bot) -> None:
+    """Load the Leveling cog."""
     await bot.add_cog(LevelingV2Cog(bot))  # type: ignore[arg-type]

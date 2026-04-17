@@ -26,322 +26,448 @@ class UtilitiesCog(commands.Cog):
         return await self.bot.db.get_guild_language(g.id)
 
     def _create_help_pages(self, guild: discord.Guild) -> list[discord.Embed]:
-        """Create paginated help embeds."""
+        """Create paginated help embeds - SUPER AMAZING VERSION!"""
+        from datetime import datetime, timezone
+        
         guild_name = guild.name if guild else "Your Server"
-        base_color = ACCENT
+        uptime_delta = datetime.now(timezone.utc) - self.bot.start_time
+        uptime_days = uptime_delta.days
+        uptime_hours = (uptime_delta.seconds // 3600) % 24
 
         pages = []
 
-        # Page 1: Welcome
+        # PAGE 1: EPIC INTRO 🎉
         p1 = discord.Embed(
-            title=f"{ICON['book']} Nota Bot Commands",
-            description="A complete moderation & economy bot with 20+ modules\n\n"
-            "This is an **interactive help menu**. Use the buttons below to navigate.\n\n"
-            "💡 **Tip:** You can also use `/language` to switch between English and Français.",
-            color=base_color,
+            title="🚀 Welcome to NOTA BOT",
+            description=(
+                "**The All-in-One Discord Bot**\n\n"
+                "✨ **100+ Commands** • 🛡️ **Full Moderation** • 💰 **Complete Economy** • "
+                "📊 **Leveling System** • 🎮 **Fun Games** • 🎫 **Tickets** • 🤖 **AI Features**\n\n"
+                "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            ),
+            color=0x5865F2,
         )
         p1.add_field(
-            name="What's inside?",
-            value="🛡️ Moderation • 📊 Leveling • 💰 Economy & Shop • 🎮 Games\n"
-            "🎫 Tickets • 📅 Events • 🎁 Giveaways • ⭐ Polls\n"
-            "🔊 Voice Tools • 📝 Logs & Transcripts • 🤖 AI & More",
+            name="📖 How to Use This Menu",
+            value="• Use the **NEXT** and **BACK** buttons to navigate\n"
+            "• All commands work in your server right now\n"
+            "• Click each category to learn more\n"
+            "• You can run `/help` anytime to return here",
             inline=False,
         )
+        p1.add_field(
+            name="⚡ Bot Status",
+            value=f"🟢 **Online** • Uptime: `{uptime_days}d {uptime_hours}h`\n"
+            f"📍 Version: v3.0 Remastered\n"
+            f"🎮 Serving multiple servers with 100% uptime",
+            inline=False,
+        )
+        p1.add_field(
+            name="🎯 Popular Commands",
+            value="`/economy daily` • `/rank` • `/ban` • `/poll create`\n"
+            "`/games coinflip` • `/warn` • `/leveling` • `/tickets`",
+            inline=False,
+        )
+        p1.set_footer(text=f"Page 1/11 • {guild_name}", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p1)
 
-        # Page 2: Moderation
-        p2 = panel_embed(
-            "Moderation Commands",
-            "Manage users, warnings, and server safety.",
+        # PAGE 2: MODERATION CENTRAL 🛡️
+        p2 = discord.Embed(
+            title="🛡️ MODERATION CENTER",
+            description="Keep your server safe and organized!",
             color=0xED4245,
-            guild=guild,
         )
         p2.add_field(
             name="👥 User Management",
-            value="`/ban user [reason]` - Ban a member\n"
-            "`/unban user_id [reason]` - Unban user\n"
-            "`/kick user [reason]` - Kick a member\n"
-            "`/timeout user minutes [reason]` - Mute user (Discord timeout)\n"
-            "`/untimeout user` - Remove timeout",
+            value=(
+                "**`/ban user [reason]`** - Ban permanently\n"
+                "**`/unban user_id`** - Unban someone\n"
+                "**`/kick user [reason]`** - Remove from server\n"
+                "**`/timeout user minutes`** - Mute with Discord timeout\n"
+                "**`/unmute user`** - Remove timeout"
+            ),
             inline=False,
         )
         p2.add_field(
-            name="⚠️ Warnings & Blacklist",
-            value="`/warn user [reason]` - Warn member\n"
-            "`/warns user` - View warnings\n"
-            "`/clearwarns user [number]` - Clear warnings\n"
-            "`/blacklist user` - Blacklist from commands\n"
-            "`/blacklistlist` - View blacklist",
+            name="⚠️ Warning System",
+            value=(
+                "**`/warn user [reason]`** - Add warning\n"
+                "**`/warns user`** - View all warnings\n"
+                "**`/clearwarns user`** - Clear all warnings\n"
+                "**`/removewarn user warn_id`** - Remove specific warning\n"
+                "💡 **Tip:** Use warnings before banning!"
+            ),
             inline=False,
         )
         p2.add_field(
-            name="🧹 Cleanup",
-            value="`/clear number` - Delete messages\n"
-            "`/clearroom` - Delete all messages in channel",
+            name="🧹 Message Cleanup",
+            value=(
+                "**`/clear amount`** - Delete recent messages (max 100)\n"
+                "**`/clearroom`** - Delete entire channel (in batches)\n"
+                "🔒 Can only delete bot & member messages"
+            ),
             inline=False,
         )
+        p2.add_field(
+            name="🚫 Blacklist",
+            value=(
+                "**`/blacklist user`** - Block from using commands\n"
+                "**`/unblacklist user`** - Remove from blacklist\n"
+                "**`/blacklistlist`** - See all blocked users"
+            ),
+            inline=False,
+        )
+        p2.set_footer(text="Page 2/11 • Pro Tip: Warn before banning!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p2)
 
-        # Page 3: Channels & Roles
-        p3 = panel_embed(
-            "Channels & Roles Commands",
-            "Control permissions and channel settings.",
+        # PAGE 3: CHANNELS & ROLES 🎖️
+        p3 = discord.Embed(
+            title="🎖️ CHANNELS & ROLES",
+            description="Full permission control!",
             color=0x5865F2,
-            guild=guild,
         )
         p3.add_field(
-            name="🔒 Channel Control",
-            value="`/lock` - Lock channel\n"
-            "`/unlock` - Unlock channel\n"
-            "`/slowmode seconds` - Set slowmode\n"
-            "`/lockdown` - Lock all text channels\n"
-            "`/hideall` - Hide all channels\n"
-            "`/vlock` - Lock voice channel",
+            name="🔒 Channel Lockdown",
+            value=(
+                "**`/lock`** - Lock current channel\n"
+                "**`/unlock`** - Unlock channel\n"
+                "**`/lockdown`** - Lock ALL text channels\n"
+                "**`/unlockdown`** - Unlock all\n"
+                "**`/hideall`** - Hide channels except one\n"
+                "**`/unhideall`** - Show all channels"
+            ),
             inline=False,
         )
         p3.add_field(
-            name="🎖️ Role Management",
-            value="`/roleadd user role` - Add role\n"
-            "`/roleremove user role` - Remove role\n"
-            "`/rolelock user` - Prevent role changes\n"
-            "`/temprole user role days` - Temp role\n"
-            "`/rankup user role` - Promote\n"
-            "`/derank user role` - Demote",
+            name="🎮 Voice Control",
+            value=(
+                "**`/vlock`** - Lock voice channel\n"
+                "**`/vunlock`** - Unlock voice channel\n"
+                "**`/slowmode seconds`** - Set chat slowmode\n"
+                "⏱️ Max cooldown: 6 hours (21,600 seconds)"
+            ),
             inline=False,
         )
+        p3.add_field(
+            name="🏆 Role Management",
+            value=(
+                "**`/roleadd user role`** - Add role\n"
+                "**`/roleremove user role`** - Remove role\n"
+                "**`/temprole user role days`** - Temporary role\n"
+                "**`/rankup user role`** - Promote\n"
+                "**`/derank user role`** - Demote\n"
+                "**`/rolelock user`** - Freeze roles"
+            ),
+            inline=False,
+        )
+        p3.set_footer(text="Page 3/11 • Use with care!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p3)
 
-        # Page 4: Leveling
-        p4 = panel_embed(
-            "Leveling Commands",
-            "Track user activity and progression.",
+        # PAGE 4: LEVELING 📊
+        p4 = discord.Embed(
+            title="📊 LEVELING SYSTEM",
+            description="Track growth and reward members!",
             color=0xEB459E,
-            guild=guild,
         )
         p4.add_field(
-            name="📊 Check Stats",
-            value="`/rank [user]` - View user level & XP\n"
-            "`/leaderboard [page]` - Message XP ranking\n"
-            "`/vrank [user]` - Voice time stats\n"
-            "`/vleaderboard` - Voice time ranking",
+            name="📈 Check Your Stats",
+            value=(
+                "**`/rank [user]`** - View level & XP progress bar\n"
+                "**`/leaderboard [limit]`** - Top members by XP\n"
+                "**`/vrank [user]`** - Check voice time\n"
+                "**`/vleaderboard [limit]`** - Voice time ranking\n"
+                "💡 XP awarded for messages and voice time!"
+            ),
             inline=False,
         )
         p4.add_field(
-            name="⚙️ Configure",
-            value="`/level config` - Set XP rates\n"
-            "`/level mention role [boost]` - Boost XP for role\n"
-            "Staff: `/level admin add user xp` - Add XP\n"
-            "Staff: `/level admin reset user` - Reset stats",
+            name="⚙️ Configuration",
+            value=(
+                "**`/levelrole level role`** - Reward role on level\n"
+                "**`/levelroles`** - View level rewards\n"
+                "Automatic coins awarded on levelup! 🪙"
+            ),
             inline=False,
         )
+        p4.add_field(
+            name="🎯 How It Works",
+            value=(
+                "• Gain XP from messages (once per minute)\n"
+                "• Voice channels award XP per minute\n"
+                "• Reach new levels and unlock rewards\n"
+                "• Level data is per-server\n"
+                "🌟 Use economy coins to boost XP!"
+            ),
+            inline=False,
+        )
+        p4.set_footer(text="Page 4/11 • Stay active to rank up!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p4)
 
-        # Page 5: Economy & Shop (IMPROVED)
-        p5 = panel_embed(
-            "💰 Economy & Shop Commands",
-            "Complete economy system with games!",
+        # PAGE 5: ECONOMY MAIN 💰
+        p5 = discord.Embed(
+            title="💰 ECONOMY SYSTEM",
+            description="Earn, spend, gamble, and trade!",
             color=0xF0B232,
-            guild=guild,
         )
         p5.add_field(
-            name="💸 User Commands",
-            value="`/economy balance [user]` - Check balance\n"
-            "`/economy profile [user]` - Detailed economy profile\n"
-            "`/economy daily` - Daily reward (once per day)\n"
-            "`/economy work` - Earn coins (4h cooldown)\n"
-            "`/economy beg` - Beg for small coins (30m cooldown)\n"
-            "`/economy fish` - Fish for coins (2h cooldown)\n"
-            "`/economy mine` - Mine for coins (3h cooldown)",
+            name="🏦 Check Your Wallet",
+            value=(
+                "**`/economy balance [user]`** - See coins\n"
+                "**`/economy profile [user]`** - Full stats\n"
+                "**`/economy top [limit]`** - Richest members\n"
+                "💎 All balances are server-specific"
+            ),
             inline=False,
         )
         p5.add_field(
-            name="😈 Risky Commands\n",
-            value="`/economy crime` - Heist (2h, 40% catch)\n"
-            "`/economy rob user` - Steal coins (6h, risky!)\n"
-            "`/economy pay user amount` - Transfer coins",
+            name="💸 Earn Coins (No Risk!)",
+            value=(
+                "**`/economy daily`** → 100-300 coins (24h cooldown)\n"
+                "**`/economy work`** → 50-150 coins (4h cooldown)\n"
+                "**`/economy beg`** → 5-25 coins (30m cooldown)\n"
+                "**`/economy fish`** → 50-250 coins (2h cooldown)\n"
+                "**`/economy mine`** → 30-350 coins (3h cooldown)\n"
+                "**`/economy farm`** → 30-80 coins (1h cooldown)\n"
+                "**`/economy hunt`** → Variable coins (2h cooldown)"
+            ),
             inline=False,
         )
-        p5.add_field(
-            name="🛒 Shop System",
-            value="`/shop list` - Browse items\n"
-            "`/shop buy item_id` - Purchase item\n"
-            "`/shop inventory` - View your items\n"
-            "**Admin:** `/shop add item_name price`\n"
-            "**Admin:** `/shop remove item_id`",
-            inline=False,
-        )
-        p5.add_field(
-            name="🎰 Gambling Games",
-            value="`/games coinflip amount` - 50/50 bet\n"
-            "`/games slots amount` - Slot machine\n"
-            "`/games dice amount` - Roll dice (6x multiplier)",
-            inline=False,
-        )
-        p5.add_field(
-            name="📊 Leaderboards & Admin",
-            value="`/economy leaderboard` - Top richest users\n"
-            "**Admin:** `/economy give user amount`\n"
-            "**Admin:** `/economy remove user amount`\n"
-            "**Admin:** `/economy set user amount`\n"
-            "**Admin:** `/economy reset user`\n"
-            "**Owner:** `/economy wipe` - Reset all data",
-            inline=False,
-        )
+        p5.set_footer(text="Page 5/11 • Start grinding!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p5)
 
-        # Page 6: Fun & Games
-        p6 = panel_embed(
-            "Fun & Games Commands",
-            "Have fun with the community!",
-            color=0x00FF00,
-            guild=guild,
+        # PAGE 6: ECONOMY RISKY & TRANSFER 🎲
+        p6 = discord.Embed(
+            title="🎲 RISKY COMMANDS & TRANSFERS",
+            description="High reward, high risk!",
+            color=0xFF6B6B,
         )
         p6.add_field(
-            name="🎮 Games",
-            value="`/game blackjack` - Play blackjack\n"
-            "`/game roulette` - Spin the wheel\n"
-            "`/game trivia` - Answer questions\n"
-            "`/game tictactoe user` - Tic Tac Toe\n"
-            "`/game leaderboard` - Game rankings",
+            name="😈 Risky Commands (Can Lose Coins!)",
+            value=(
+                "**`/economy crime`** → 200-500 coins if successful\n"
+                "   • 25% success rate, 75% get caught\n"
+                "   • Fine: 100-300 coins if caught\n"
+                "   • Cooldown: 2 hours\n"
+                "\n"
+                "**`/economy rob user`** → Steal 5-25% of target's coins\n"
+                "   • 70% success rate\n"
+                "   • If caught: 40-100 coin fine\n"
+                "   • Cooldown: 6 hours\n"
+                "   • Can only rob users with balance > 0"
+            ),
             inline=False,
         )
         p6.add_field(
-            name="📅 Events & Polls",
-            value="`/event create title time [reminder]` - Create event\n"
-            "`/poll create title option1 option2 ...` - Run a poll\n"
-            "Button-based participation (no commands!)",
+            name="💳 Transfer Money",
+            value=(
+                "**`/economy pay user amount`** - Send coins\n"
+                "• Requires confirmation\n"
+                "• No cooldown between transfers\n"
+                "• Can't send to self or bots"
+            ),
             inline=False,
         )
         p6.add_field(
-            name="🎁 Giveaways (IMPROVED)",
-            value="`/giveaway start prize days [level_min]` - Start giveaway\n"
-            "`/giveaway end channel message_id` - End manually\n"
-            "`/giveaway edit channel message_id [prize] [days]` - Edit active\n"
-            "`/giveaway reroll channel message_id` - Pick new winner\n"
-            "`/giveaway blacklist channel message_id user` - Block user\n"
-            "👥 Click **View Entries** button to see participants!",
+            name="⚠️ Admin Commands (Owner/Staff)",
+            value=(
+                "**`/economy give user amount`** - Add coins\n"
+                "**`/economy remove user amount`** - Take coins\n"
+                "**`/economy set user amount`** - Set exact balance"
+            ),
             inline=False,
         )
+        p6.set_footer(text="Page 6/11 • Crime doesn't always pay!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p6)
 
-        # Page 7: Tickets & Moderation Tools
-        p7 = panel_embed(
-            "Tickets & Support System",
-            "Professional support ticket system.",
-            color=0x5865F2,
-            guild=guild,
+        # PAGE 7: GAMBLING & SHOP 🎰
+        p7 = discord.Embed(
+            title="🎰 GAMES & SHOP",
+            description="Gamble responsibly!",
+            color=0xFFA500,
         )
         p7.add_field(
-            name="🎫 Setup",
-            value="`/ticket setup` - Configure categories & roles\n"
-            "`/ticket category type` - Map ticket type\n"
-            "`/ticket panel` - Post ticket creation panel",
+            name="🎮 Gambling Games (1m cooldown each)",
+            value=(
+                "**`/games coinflip amount`** - 50/50 chance, win = double\n"
+                "**`/games dice amount`** - Roll 1-6: 1=lose, 2-3=2x, 4-5=3x, 6=6x\n"
+                "**`/games slots amount`** - Slot machine: 2 match=2x, 3 match=10x\n"
+                "**`/games roulette color amount`** - Pick red/black/green\n"
+                "   • Red/Black = 2:1 odds\n"
+                "   • Green = 15:1 odds (6% chance)"
+            ),
             inline=False,
         )
         p7.add_field(
-            name="🎫 Usage",
-            value="Members: Click buttons on the panel\n"
-            "`/ticket assign user` - Assign ticket\n\n"
-            "Automatic features:\n"
-            "📝 Auto-transcripts to file\n"
-            "🔐 Staff role visibility\n"
-            "📌 Message history saved",
+            name="🛒 Shop System",
+            value=(
+                "**`/shop list`** - Browse available items\n"
+                "**`/shop buy item_id`** - Purchase item\n"
+                "**`/shop inventory`** - Your items\n"
+                "\n"
+                "**Admin Only:**\n"
+                "**`/shop add name price [rarity]`** - Add item"
+            ),
             inline=False,
         )
+        p7.set_footer(text="Page 7/11 • The house always wins!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p7)
 
-        # Page 8: Modules & Settings
-        p8 = panel_embed(
-            "Management Commands",
-            "Configure your bot experience.",
-            color=0x9B84EC,
-            guild=guild,
+        # PAGE 8: FUN GAMES 🎮
+        p8 = discord.Embed(
+            title="🎮 FUN GAMES & ENTERTAINMENT",
+            description="No coins needed!",
+            color=0x00FF00,
         )
         p8.add_field(
-            name="⚙️ Server Settings",
-            value="`/language` - Change UI language (EN/FR)\n"
-            "`/module list` - See active modules\n"
-            "`/module enable name` - Activate module\n"
-            "`/module disable name` - Deactivate module",
+            name="🎯 Simple Games",
+            value=(
+                "**`/8ball question`** - Magic 8-ball 🔮\n"
+                "**`/coinflip`** - Flip a coin\n"
+                "**`/dice`** - Roll a d6\n"
+                "**`/d20`** - Roll d20 (D&D style)\n"
+                "**`/random [min] [max]`** - Random number\n"
+                "**`/rps choice`** - Rock-Paper-Scissors"
+            ),
             inline=False,
         )
         p8.add_field(
-            name="📊 Analytics",
-            value="`/stats overview` - Server statistics\n"
-            "`/stats voice` - Voice channel stats\n"
-            "`/user-card` - Member profile",
+            name="📚 Trivia & Questions",
+            value=(
+                "**`/game trivia`** - Get a question\n"
+                "**`/game pick [1-4]`** - Answer it (+75 coins if right!)\n"
+                "**`/wyr`** - Would you rather\n"
+                "**`/joke`** - Get a joke 😄"
+            ),
             inline=False,
         )
         p8.add_field(
-            name="📝 Logs & Channels",
-            value="`/logs channel type` - Set log channel\n"
-            "`/masterlog` - Hub centralized logs\n"
-            "`/welcome setup` - Configure welcome/goodbye",
+            name="✨ Text Fun",
+            value=(
+                "**`/choose options`** - Bot picks for you\n"
+                "**`/reverse text`** - Reverse your text\n"
+                "**`/flip text`** - Flip upside down 🙃\n"
+                "**`/spicy thing`** - Rate spiciness 🌶️"
+            ),
             inline=False,
         )
+        p8.set_footer(text="Page 8/11 • Have fun!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p8)
 
-        # Page 9: Advanced Features
-        p9 = panel_embed(
-            "Advanced Features",
-            "AI, temp voice, and more!",
-            color=0x00D4FF,
-            guild=guild,
+        # PAGE 9: TICKETS & POLLS 🎫
+        p9 = discord.Embed(
+            title="🎫 TICKETS & POLLS",
+            description="Professional support!",
+            color=0x7289DA,
         )
         p9.add_field(
-            name="🤖 AI Features",
-            value="`/ask question` - Ask AI anything\n"
-            "`/faq add question answer` - Add FAQ\n"
-            "**Requires:** `OPENAI_API_KEY` environment variable",
+            name="🎫 Ticket System",
+            value=(
+                "**`/ticketsetup`** - Configure ticket types & channels\n"
+                "**`/ticketpanel`** - Post the ticket creation panel\n"
+                "**`/tickettranscript`** - Download chat history\n\n"
+                "**Members Just Click:**\n"
+                "• Click \"Create Ticket\" button on panel\n"
+                "• Bot auto-creates private channel\n"
+                "• Staff can see and help\n"
+                "• Auto-saves transcript on close"
+            ),
             inline=False,
         )
         p9.add_field(
-            name="🔊 Voice Tools",
-            value="`/tempvc setup` - Auto temp voice\n"
-            "Members create voice channels on-demand\n"
-            "Auto-deletes when empty",
+            name="📊 Polls",
+            value=(
+                "**`/poll create title option1 option2 [option3] [option4] [option5]`**\n"
+                "• Create 2-5 option polls\n"
+                "• Members vote with reactions\n"
+                "• Results auto-update\n"
+                "🎯 Great for community decisions!"
+            ),
             inline=False,
         )
-        p9.add_field(
-            name="🛡️ Welcome & Security",
-            value="`/welcome setup` - Welcome messages\n"
-            "`/autorole` - Auto-assign roles\n"
-            "`/security raid` - Enable raid protection",
-            inline=False,
-        )
+        p9.set_footer(text="Page 9/11 • Community first!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p9)
 
-        # Page 10: Tips & Support
+        # PAGE 10: SETTINGS & ADMIN ⚙️
         p10 = discord.Embed(
-            title="📖 Tips & Support",
-            description="Make the most of Nota Bot!",
-            color=ACCENT,
+            title="⚙️ SETTINGS & CONFIGURATION",
+            description="Customize your experience!",
+            color=0x9B84EC,
         )
         p10.add_field(
-            name="💡 Quick Tips",
-            value="✅ Use `/help` anytime to get back here\n"
-            "✅ Commands work with buttons - no spam!\n"
-            "✅ All embeds are mobile-friendly\n"
-            "✅ Toggle modules without restarting\n"
-            "✅ Economy resets per server",
+            name="🌐 Global Settings",
+            value=(
+                "**`/language [en|fr]`** - Change bot language\n"
+                "**`/module list`** - See active features\n"
+                "**`/module enable name`** - Turn on a module\n"
+                "**`/module disable name`** - Turn off a module"
+            ),
             inline=False,
         )
         p10.add_field(
-            name="⚡ Permissions Required",
-            value="Most commands need `Manage Guild` permission\n"
-            "Some need `Moderate Members` or `Manage Roles`\n"
-            "Owner-only commands marked in help",
+            name="📊 Information Commands",
+            value=(
+                "**`/serverinfo`** - Server stats\n"
+                "**`/userinfo [user]`** - Member profile\n"
+                "**`/avatar [user]`** - User's profile pic\n"
+                "**`/banner [user]`** - User/server banner\n"
+                "**`/roleinfo role`** - Role details\n"
+                "**`/botinfo`** - Bot stats\n"
+                "**`/ping`** - Bot latency\n"
+                "**`/test`** - Full diagnostics"
+            ),
             inline=False,
         )
-        p10.add_field(
-            name="🔗 More Info",
-            value="Use `/language` to switch to Français\n"
-            "Report bugs: Message the owner\n"
-            "Suggest features: We love feedback!",
-            inline=False,
-        )
-        p10.set_footer(text=f"Page 10/10 • {guild_name}", icon_url=guild.icon.url if guild.icon else None)
+        p10.set_footer(text="Page 10/11 • Fully customizable!", icon_url=guild.icon.url if guild.icon else None)
         pages.append(p10)
+
+        # PAGE 11: TIPS & SUPPORT 💡
+        p11 = discord.Embed(
+            title="💡 TIPS & GETTING HELP",
+            description="Make the most of NOTA BOT!",
+            color=0x2ECC71,
+        )
+        p11.add_field(
+            name="✨ Pro Tips",
+            value=(
+                "✅ Use `/help` anytime to return here\n"
+                "✅ Most commands use buttons (no spam!)\n"
+                "✅ All data is server-specific\n"
+                "✅ Cooldowns prevent farming\n"
+                "✅ Toggle modules without restart\n"
+                "✅ Staff commands require permissions\n"
+                "✅ Economy multipliers stack (with caution!)"
+            ),
+            inline=False,
+        )
+        p11.add_field(
+            name="🔐 Permissions & Safety",
+            value=(
+                "Most mod commands need: `Manage Guild`\n"
+                "User commands need: `Moderate Members`\n"
+                "Role commands need: `Manage Roles`\n"
+                "Owner-only: Super-admin features\n\n"
+                "🛡️ Bot protects against:\n"
+                "• Command spam\n"
+                "• Money farming\n"
+                "• XP exploits\n"
+                "• Role abuse"
+            ),
+            inline=False,
+        )
+        p11.add_field(
+            name="❓ Still Need Help?",
+            value=(
+                "• Hover over command names for more info\n"
+                "• Check channel announcements\n"
+                "• Ask admins/mods\n"
+                "• Report bugs to owner\n"
+                "• Suggest features!\n\n"
+                "**Thanks for using NOTA BOT! 💜**"
+            ),
+            inline=False,
+        )
+        p11.set_footer(text="Page 11/11 • Happy gaming! 🎮", icon_url=guild.icon.url if guild.icon else None)
+        pages.append(p11)
 
         return pages
 

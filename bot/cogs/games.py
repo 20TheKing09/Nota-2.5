@@ -131,6 +131,8 @@ class GamesCog(commands.Cog):
             return
         pending = self._trivia_pending.get(interaction.user.id)
         if not pending or time.monotonic() - pending[2] > 120:
+            # Clean up expired entry to prevent memory leak
+            self._trivia_pending.pop(interaction.user.id, None)
             await interaction.response.send_message("No active trivia. Run `/game trivia`.", ephemeral=True)
             return
         gid, correct, _ = pending

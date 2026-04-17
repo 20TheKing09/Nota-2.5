@@ -1,4 +1,4 @@
-"""Server utilities: info, stats, invite, ping, etc."""
+"""Server utilities: bot invite, bot info, etc."""
 
 from __future__ import annotations
 
@@ -9,98 +9,17 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from bot.embeds import ACCENT, panel_embed
+from bot.embeds import ACCENT
 
 if TYPE_CHECKING:
     from bot.core import NotaBot
 
 
 class ServerUtilsCog(commands.Cog):
-    """Server information and utility commands."""
+    """Server utility commands (bot info, invite, etc)."""
     
     def __init__(self, bot: NotaBot) -> None:
         self.bot = bot
-
-    # PING
-    @app_commands.command(name="ping", description="🏓 Check bot latency/ping")
-    async def ping(self, interaction: discord.Interaction) -> None:
-        """Check how fast the bot responds."""
-        latency = round(self.bot.latency * 1000)
-        embed = discord.Embed(
-            title="🏓 Pong!",
-            description=f"**Bot latency:** `{latency}ms`",
-            color=ACCENT,
-        )
-        await interaction.response.send_message(embed=embed, ephemeral=True)
-
-    # SERVER INFO
-    @app_commands.command(name="serverinfo", description="📊 Get detailed server information")
-    async def serverinfo(self, interaction: discord.Interaction) -> None:
-        """See detailed information about your server."""
-        if not interaction.guild:
-            return
-        
-        guild = interaction.guild
-        created_at = guild.created_at.strftime("%Y-%m-%d")
-        members = guild.member_count or 0
-        bots = sum(1 for m in guild.members if m.bot)
-        humans = members - bots
-        
-        embed = discord.Embed(
-            title=f"📊 {guild.name}",
-            color=ACCENT,
-        )
-        
-        if guild.icon:
-            embed.set_thumbnail(url=guild.icon.url)
-        
-        embed.add_field(name="ID", value=f"`{guild.id}`", inline=False)
-        embed.add_field(name="Created", value=created_at, inline=True)
-        embed.add_field(name="Owner", value=guild.owner.mention if guild.owner else "Unknown", inline=True)
-        embed.add_field(name="Members", value=f"{members} ({humans} humans, {bots} bots)", inline=False)
-        embed.add_field(name="Roles", value=str(len(guild.roles)), inline=True)
-        embed.add_field(name="Channels", value=str(len(guild.channels)), inline=True)
-        
-        await interaction.response.send_message(embed=embed)
-
-    # USER INFO
-    @app_commands.command(name="userinfo", description="👤 Get information about a user")
-    @app_commands.describe(user="User to check (default: yourself)")
-    async def userinfo(self, interaction: discord.Interaction, user: discord.User | None = None) -> None:
-        """See information about a user."""
-        target = user or interaction.user
-        
-        embed = discord.Embed(
-            title=f"👤 {target.name}",
-            color=ACCENT,
-        )
-        
-        embed.set_thumbnail(url=target.avatar.url if target.avatar else None)
-        embed.add_field(name="ID", value=f"`{target.id}`", inline=False)
-        embed.add_field(name="Created Account", value=target.created_at.strftime("%Y-%m-%d"), inline=True)
-        embed.add_field(name="Status", value=str(target.status).replace("Status.", ""), inline=True)
-        
-        if isinstance(target, discord.Member) and interaction.guild:
-            embed.add_field(name="Joined Server", value=target.joined_at.strftime("%Y-%m-%d"), inline=True)
-            embed.add_field(name="Roles", value=f"{len(target.roles)-1}" if len(target.roles) > 1 else "0", inline=True)
-        
-        await interaction.response.send_message(embed=embed)
-
-    # AVATAR
-    @app_commands.command(name="avatar", description="🖼️ Get a user's avatar")
-    @app_commands.describe(user="User to check (default: yourself)")
-    async def avatar(self, interaction: discord.Interaction, user: discord.User | None = None) -> None:
-        """Show a user's profile avatar."""
-        target = user or interaction.user
-        
-        embed = discord.Embed(
-            title=f"Avatar - {target.name}",
-            color=ACCENT,
-        )
-        embed.set_image(url=target.avatar.url if target.avatar else None)
-        embed.add_field(name="📥 Download", value=f"[Click here]({target.avatar.url})" if target.avatar else "No avatar", inline=False)
-        
-        await interaction.response.send_message(embed=embed)
 
     # INVITE
     @app_commands.command(name="botinvite", description="🔗 Get the bot invite link")

@@ -5,6 +5,7 @@ Interface propre, permissions correctes, transcripts complets
 
 from __future__ import annotations
 
+import asyncio
 import io
 import logging
 import re
@@ -722,9 +723,6 @@ async def _create_ticket_channel(
             f"Erreur lors de la création : {str(e)}",
             ephemeral=True,
         )
-
-
-import asyncio
 
 
 class TicketsCog(commands.Cog):

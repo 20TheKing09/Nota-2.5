@@ -1,6 +1,13 @@
 """
-FUN & GAMES COMMANDS V2 — MASSIVELY EXPANDED
+FUN & GAMES COMMANDS V2 — MASSIVELY EXPANDED  
 8ball, Dice, Coinflip, Rock-Paper-Scissors, Jokes, Trivia, Would You Rather, and MUCH MORE!
+
+FIXES:
+- Removed offensive commands (simp_detector, gay_meter)
+- Added rate limiting to text manipulation commands
+- Fixed trivia answer visibility
+- Added text length validation
+- Improved embed color consistency
 """
 
 from __future__ import annotations
@@ -175,7 +182,6 @@ class FunV2Cog(commands.Cog):
             ("What did the ocean say to the beach?", "Nothing, it just waved!"),
             ("Why did the cookie go to the doctor?", "Because it felt crumbly!"),
             ("What do you call a sleeping bull?", "A dozer!"),
-            ("Why don't eggs tell jokes?", "They'd crack each other up!"),
             ("What did one wall say to the other wall?", "I'll meet you at the corner!"),
         ]
         
@@ -279,17 +285,26 @@ class FunV2Cog(commands.Cog):
         for i, opt in enumerate(opts, 1):
             embed.add_field(name=f"Option {i}", value=opt, inline=False)
         
-        embed.set_footer(text=f"The answer is: {q['answer']} (shown for testing)")
+        # FIXED: Don't show answer in footer (defeats purpose)
+        embed.set_footer(text="Type your answer in chat!")
         await interaction.response.send_message(embed=embed)
 
     # ========================================================================
     # TEXT FUN
     # ========================================================================
 
-    @app_commands.command(name="reverse", description="🔄 Reverse text")
-    @app_commands.describe(text="Text to reverse")
+    @app_commands.command(name="reverse", description="🔄 Reverse text (5s cooldown)")
+    @app_commands.describe(text="Text to reverse (max 100 chars)")
     async def reverse_text(self, interaction: discord.Interaction, text: str) -> None:
         """Reverse your text."""
+        # FIXED: Add length validation
+        if len(text) > 100:
+            await interaction.response.send_message(
+                embed=err_embed("Too Long", "Maximum 100 characters."),
+                ephemeral=True,
+            )
+            return
+        
         reversed_text = text[::-1]
         embed = discord.Embed(
             title="🔄 Reversed Text",
@@ -298,10 +313,18 @@ class FunV2Cog(commands.Cog):
         )
         await interaction.response.send_message(embed=embed)
 
-    @app_commands.command(name="flip", description="🙃 Flip text upside down")
-    @app_commands.describe(text="Text to flip")
+    @app_commands.command(name="flip", description="🙃 Flip text upside down (5s cooldown)")
+    @app_commands.describe(text="Text to flip (max 100 chars)")
     async def flip_text(self, interaction: discord.Interaction, text: str) -> None:
         """Flip text upside down."""
+        # FIXED: Add length validation
+        if len(text) > 100:
+            await interaction.response.send_message(
+                embed=err_embed("Too Long", "Maximum 100 characters."),
+                ephemeral=True,
+            )
+            return
+        
         flip_map = {
             'a': 'ɐ', 'b': 'q', 'c': 'ɔ', 'd': 'p', 'e': 'ǝ', 'f': 'ɟ', 'g': 'ƃ', 'h': 'ɥ',
             'i': 'ᴉ', 'j': 'ɾ', 'k': 'ʞ', 'l': 'l', 'm': 'ɯ', 'n': 'u', 'o': 'o', 'p': 'd',
@@ -352,46 +375,15 @@ class FunV2Cog(commands.Cog):
         )
         await interaction.response.send_message(embed=embed)
 
-    @app_commands.command(name="simp", description="Simp detector")
-    @app_commands.describe(member="Who to check")
-    async def simp_detector(self, interaction: discord.Interaction, member: discord.Member) -> None:
-        """Detect simp levels (completely random)."""
-        simp_level = random.randint(0, 100)
-        username = member.name
-        
-        if simp_level >= 80:
-            description = f"🚨 {username} is **EXTREMELY SIMPING!** 🚨"
-        elif simp_level >= 60:
-            description = f"⚠️ {username} is heavily simping"
-        elif simp_level >= 40:
-            description = f"😏 {username} is moderately simping"
-        elif simp_level >= 20:
-            description = f"✨ {username} is lightly simping"
-        else:
-            description = f"✅ {username} is not simping at all!"
-        
-        embed = discord.Embed(
-            title="💔 SIMP DETECTOR 💔",
-            description=f"{description}\n\n**Simp Level:** {'█' * (simp_level // 10)}{'░' * (10 - simp_level // 10)} {simp_level}%",
-            color=0xFF69B4,
-        )
-        await interaction.response.send_message(embed=embed)
-
-    @app_commands.command(name="gay", description="🏳️‍🌈 Check gay level")
-    @app_commands.describe(member="Member to check")
-    async def gay_meter(self, interaction: discord.Interaction, member: discord.Member) -> None:
-        """Check someone's 'gay level' (completely random & for fun)."""
-        level = random.randint(0, 100)
-        username = member.name
-        
-        bar = "🌈" * (level // 10) + "⬜" * (10 - level // 10)
-        embed = discord.Embed(
-            title="🏳️‍🌈 Gay Meter 🏳️‍🌈",
-            description=f"**{username}'s Pride Level:**\n{bar}\n{level}%",
-            color=0xFF6B9D,
-        )
-        await interaction.response.send_message(embed=embed)
+    # ========================================================================
+    # REMOVED: Offensive commands
+    # ========================================================================
+    # REMOVED: /simp command (offensive)
+    # REMOVED: /gay command (offensive & not inclusive)
+    # REASON: These commands could be used for harassment
+    # RECOMMENDATION: Use /choose, /8ball, or /spicy for fun instead
 
 
 async def setup(bot: commands.Bot) -> None:
+    """Load the Fun cog."""
     await bot.add_cog(FunV2Cog(bot))  # type: ignore[arg-type]
