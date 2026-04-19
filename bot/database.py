@@ -1630,6 +1630,28 @@ class Database:
         )
         return [dict(r) for r in rows]
 
+    # === MISSING METHODS - ADDED FOR ECONOMY & LEVELING ===
+    
+    async def get_user_inventory(self, guild_id: int, user_id: int) -> list[tuple[int, int]]:
+        """Get user's inventory items: [(item_id, quantity), ...]"""
+        rows = await self._fetchall(
+            "SELECT item_id, quantity FROM user_inventory WHERE guild_id = ? AND user_id = ?",
+            (guild_id, user_id)
+        )
+        return [(row["item_id"], row["quantity"]) for row in rows]
+    
+    async def get_mention_boosts(self, guild_id: int) -> list[tuple[int, float]]:
+        """Get XP boost multipliers for roles: [(role_id, multiplier), ...]"""
+        rows = await self._fetchall(
+            "SELECT role_id, xp_boost_percent FROM shop_items WHERE guild_id = ? AND item_type = 'role_boost'",
+            (guild_id,)
+        )
+        return [(row["role_id"], 1.0 + (row["xp_boost_percent"] / 100.0)) for row in rows if row["role_id"]]
+    
+    async def get_top_wallets(self, guild_id: int, limit: int = 10) -> list[dict[str, Any]]:
+        """Alias for economy_leaderboard for backwards compatibility"""
+        return await self.economy_leaderboard(guild_id, limit)
+
     async def get_ai_settings(self, guild_id: int) -> dict[str, Any]:
         row = await self._fetchone(
             "SELECT * FROM guild_ai_settings WHERE guild_id = ?", (guild_id,)

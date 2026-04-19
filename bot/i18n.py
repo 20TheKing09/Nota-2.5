@@ -421,6 +421,72 @@ STRINGS: dict[str, dict[str, str]] = {
         "help.advanced.title": "🤖 FONCTIONNALITÉS AVANCÉES - IA & Plus",
         "help.security.title": "🔐 SÉCURITÉ & ASTUCES",
         "help.support.title": "💜 SUPPORT & RETOURS",
+
+        # === ÉCONOMIE COMPLÈTE ===
+        "economy.daily.ok": "Récompense quotidienne : **+{amount}** pièces !",
+        "economy.daily.already": "Reviens demain ! Prochaine fois : {time}",
+        "economy.work.ok": "Travail complété : **+{amount}** pièces",
+        "economy.beg.ok": "Quelqu'un t'a donné **{amount}** pièces",
+        "economy.fish.ok": "Tu as attrapé du poisson : **+{amount}** pièces",
+        "economy.mine.ok": "Tu as miné : **+{amount}** pièces ⛏️",
+        "economy.hunt.ok": "Chasse réussie : **+{amount}** pièces 🏹",
+        "economy.farm.ok": "Récolte : **+{amount}** pièces 🌾",
+        "economy.crime.ok": "Braquage réussi ! **+{amount}** pièces",
+        "economy.crime.fail": "Pris par la police ! Amende : **-{amount}** pièces",
+        "economy.rob.ok": "Vol réussi ! **+{amount}** pièces volées à {user}",
+        "economy.rob.fail": "Pris ! Amende : **-{amount}** pièces",
+        "economy.pay.ok": "**{amount}** pièces envoyées à {user}",
+        "economy.coinflip.heads": "Pile ! **×2** tes pièces",
+        "economy.coinflip.tails": "Face ! Tu perds",
+        "economy.dice.win": "Dé: {roll} - **×{mult}**",
+        "economy.slots.jackpot": "JACKPOT! Les 3 correspondent!",
+        "economy.slots.two": "2 correspondent - Gain : **×2**",
+        "economy.roulette.red": "🔴 Rouge - **×2** les pièces",
+        "economy.roulette.black": "⚫ Noir - **×2** les pièces",
+        "economy.roulette.green": "🟢 Vert - **×15** les pièces !",
+        "economy.shop.buy": "Acheté **{item}** pour **{amount}** pièces",
+        "economy.shop.sold": "Vendu **{item}** pour **{amount}** pièces",
+        "economy.bank.deposit": "Déposé **{amount}** pièces au banque",
+        "economy.bank.withdraw": "Retiré **{amount}** pièces du banque",
+        
+        # === JEUX ===
+        "game.trivia.correct": "✅ Correct ! +75 XP",
+        "game.trivia.wrong": "❌ Mauvaise réponse. C'était : {answer}",
+        "game.coinflip.heads": "Pile !",
+        "game.coinflip.tails": "Face !",
+        "game.rps.win": "🎉 Tu gagnes !",
+        "game.rps.lose": "💀 Tu perds !",
+        "game.rps.draw": "🤝 Égalité !",
+        
+        # === TICKETS ===
+        "ticket.created": "🎫 Ticket créé : {channel}",
+        "ticket.closed": "Ticket fermé par {user}",
+        "ticket.added": "**{user}** ajouté au ticket",
+        "ticket.removed": "**{user}** retiré du ticket",
+        "ticket.claimed": "Ticket pris en charge par {user}",
+        
+        # === SONDAGES & VOTES ===
+        "poll.created": "📊 Sondage créé avec {count} options",
+        "poll.voted": "Ton vote a été enregistré!",
+        
+        # === GIVEAWAYS ===
+        "giveaway.started": "🎁 Giveaway lancé! Prime: **{prize}**",
+        "giveaway.ended": "🎁 Giveaway terminé! Gagnant: {winner}",
+        "giveaway.reroll": "Reroll effectué - Nouveau gagnant: {winner}",
+        
+        # === DIVERTISSEMENT ===
+        "fun.8ball": "🔮 Réponse de la Boule de Cristal",
+        "fun.joke": "😄 Voici une blague",
+        "fun.wyr": "Ça ou ça ? 🤔",
+        "fun.reverse": "🔄 Texte inversé",
+        "fun.flip": "🙃 Texte flipé",
+        
+        # === AIDE & SUPPORT ===
+        "help.commands": "📜 Commandes Disponibles",
+        "help.page": "Page {current}/{total}",
+        "support.need_help": "❓ Besoin d'aide ?",
+        "support.report_bug": "🐛 Signaler un bug",
+        "support.suggest": "💡 Suggérer une fonctionnalité",
     },
 }
 

@@ -225,7 +225,7 @@ class EconomyV4Cog(commands.Cog):
         """Check if economy module is enabled."""
         assert interaction.guild
         
-        enabled = await module_enabled(self.bot, interaction.guild.id, "economy")
+        enabled = await module_enabled(self.bot.db, interaction.guild.id, "economy")
         if not enabled:
             await interaction.response.send_message(
                 embed=err_embed("Module Disabled", "Economy module is disabled here."),
@@ -312,7 +312,7 @@ class EconomyV4Cog(commands.Cog):
             return
         
         cfg = await self.bot.db.get_economy_config(interaction.guild.id)
-        rows = await self.bot.db.get_top_wallets(interaction.guild.id, 10)
+        rows = await self.bot.db.economy_leaderboard(interaction.guild.id, 10)
         
         if not rows:
             await interaction.response.send_message(
@@ -1255,8 +1255,12 @@ class EconomyV4Cog(commands.Cog):
         if not await self._need_econ(interaction):
             return
         
-        # FIXED: Use proper database method instead of direct conn access
-        rows = await self.bot.db.get_user_inventory(interaction.guild.id, interaction.user.id)
+        # FIXED: Use proper database method
+        try:
+            rows = await self.bot.db.get_user_inventory(interaction.guild.id, interaction.user.id)
+        except Exception as e:
+            log.warning(f"Error getting inventory: {e}")
+            rows = []
         
         if not rows:
             await interaction.response.send_message(
@@ -1267,9 +1271,12 @@ class EconomyV4Cog(commands.Cog):
         
         lines = []
         for item_id, qty in rows:
-            item = await self.bot.db.get_shop_item(item_id)
-            if item:
-                lines.append(f"**{item['name']}** x{qty}")
+            try:
+                item = await self.bot.db.get_shop_item(item_id)
+                if item:
+                    lines.append(f"**{item['name']}** x{qty}")
+            except Exception:
+                pass
         
         await interaction.response.send_message(
             embed=economy_embed(
