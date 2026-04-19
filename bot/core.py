@@ -53,6 +53,7 @@ class NotaBot(commands.Bot):
             "bot.cogs.leveling_v2",  # ⭐ NEW V2: With coin rewards on levelup
             "bot.cogs.welcome",
             "bot.cogs.logs",
+            "bot.cogs.masterlog",     # Master logging
             "bot.cogs.security",
             "bot.cogs.confession",
             "bot.cogs.autorole",
@@ -69,6 +70,7 @@ class NotaBot(commands.Bot):
             "bot.cogs.engagement",
             "bot.cogs.ai_features",
             "bot.cogs.owner",
+            "bot.cogs.admin",           # Admin commands
             # ENHANCED COGS
             "bot.cogs.fun_v2",      # ⭐ NEW V2: Massively expanded (20+ commands)
             "bot.cogs.serverutils", # Server utilities

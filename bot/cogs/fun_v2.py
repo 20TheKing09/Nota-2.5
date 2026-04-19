@@ -522,9 +522,9 @@ class FunV2Cog(commands.Cog):
         )
         await interaction.response.send_message(embed=embed)
 
-    @app_commands.command(name="flip", description="🪙 Advanced coin flip")
+    @app_commands.command(name="flipcoin", description="🪙 Advanced coin flip with guess")
     @app_commands.describe(guess="heads or tails")
-    async def flip_advanced(self, interaction: discord.Interaction, guess: str) -> None:
+    async def flipcoin(self, interaction: discord.Interaction, guess: str) -> None:
         """Flip a coin and guess the outcome!"""
         actual = random.choice(["heads", "tails"])
         guess = guess.lower().strip()

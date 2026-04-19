@@ -406,6 +406,21 @@ STRINGS: dict[str, dict[str, str]] = {
         "mod.unmute.error": "Impossible de retirer le statut muet.",
         "mod.removewarn.ok": "Avertissement #{warn_id} retiré pour **{user}**.",
         "mod.removewarn.error": "Impossible de retirer l'avertissement.",
+
+        # === HELP MENU ===
+        "help.page.title": "🚀 NOTA BOT - Votre Compagnon Serveur Ultime",
+        "help.page.description": "**Le Bot Discord Tout-en-Un - Encore Meilleur ! 🔥**",
+        "help.moderation.title": "🛡️ MODÉRATION - Sécurisez Votre Serveur",
+        "help.roles.title": "🎖️ RÔLES & SALONS - Contrôle Avancé",
+        "help.leveling.title": "📊 SYSTÈME DE NIVEAUX - Suivi de la Croissance",
+        "help.economy.title": "💰 ÉCONOMIE - Gagnez & Dépensez",
+        "help.gambling.title": "🎲 JEUX DE HASARD - 30+ Jeux Amusants !",
+        "help.fun.title": "🎮 JEUX & DIVERTISSEMENT",
+        "help.tickets.title": "🎫 TICKETS & SONDAGES - Outils Communautaires",
+        "help.info.title": "📋 INFORMATIONS & SERVEUR",
+        "help.advanced.title": "🤖 FONCTIONNALITÉS AVANCÉES - IA & Plus",
+        "help.security.title": "🔐 SÉCURITÉ & ASTUCES",
+        "help.support.title": "💜 SUPPORT & RETOURS",
     },
 }
 

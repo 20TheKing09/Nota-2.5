@@ -10,7 +10,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
-from bot.cogs.leveling import level_from_xp
+from bot.cogs.leveling_v2 import level_from_xp
 from bot.embeds import panel_embed, giveaway_embed, err_embed, ok_embed, ICON
 from bot.modules_util import require_module_embed
 from bot.ui_views import ConfirmView
