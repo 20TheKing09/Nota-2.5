@@ -46,34 +46,35 @@ class NotaBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.db.connect()
         cogs = [
+            # ESSENTIAL COGS - Optimized to stay under 100 command limit
             "bot.cogs.listeners",
-            "bot.cogs.settings",
-            "bot.cogs.moderation",
-            "bot.cogs.channels_roles",
-            "bot.cogs.leveling_v2",  # ⭐ NEW V2: With coin rewards on levelup
-            "bot.cogs.welcome",
-            "bot.cogs.logs",
-            "bot.cogs.masterlog",     # Master logging
-            "bot.cogs.security",
-            "bot.cogs.confession",
-            "bot.cogs.autorole",
-            "bot.cogs.utilities",
-            "bot.cogs.economy_v4",  # ⭐ COMPLETE REWRITE: V4 with all systems
-            "bot.cogs.tickets",
-            "bot.cogs.stats",
-            "bot.cogs.games",
-            "bot.cogs.polls",
-            "bot.cogs.giveaways",
-            "bot.cogs.events",
-            "bot.cogs.tempvoice",
-            "bot.cogs.modules_toggle",
-            "bot.cogs.engagement",
-            "bot.cogs.ai_features",
-            "bot.cogs.owner",
-            "bot.cogs.admin",           # Admin commands
-            # ENHANCED COGS
-            "bot.cogs.fun_v2",      # ⭐ NEW V2: Massively expanded (20+ commands)
-            "bot.cogs.serverutils", # Server utilities
+            "bot.cogs.settings",        # Config: 4 commands
+            "bot.cogs.economy_v4",      # Economy: 4 groups  
+            "bot.cogs.leveling_v2",     # Leveling: 4 commands
+            "bot.cogs.utilities",       # Utils: 12 commands
+            "bot.cogs.fun_v2",          # Fun: 8 commands (minimal)
+            "bot.cogs.games",           # Games: 1 group
+            "bot.cogs.welcome",         # Welcome: 1 group
+            "bot.cogs.tickets",         # Tickets
+            "bot.cogs.logs",            # Logging: 2 commands
+            "bot.cogs.security",        # Security: 2 commands (small)
+            "bot.cogs.confession",      # Confession: 1 command (small)
+            "bot.cogs.engagement",      # Engagement: 1 group (small)
+            "bot.cogs.polls",           # Polls: 1 group
+            "bot.cogs.tempvoice",       # Temp voice: 1 group
+            # DISABLED - Too many commands to fit in 100 limit
+            # "bot.cogs.moderation",      # 14 individual commands
+            # "bot.cogs.channels_roles",  # 17 individual commands
+            # "bot.cogs.giveaways",       # Large
+            # "bot.cogs.stats",           # Group with subcommands
+            # "bot.cogs.masterlog",       # 14 subcommands
+            # "bot.cogs.ai_features",     # Optional
+            # "bot.cogs.owner",           # Admin only
+            # "bot.cogs.modules_toggle",  # Optional
+            # "bot.cogs.autorole",        # Optional
+            # "bot.cogs.events",          # Listener onlyggle",  # Optional
+            # "bot.cogs.autorole",        # Optional
+            # "bot.cogs.events",          # Listener only
         ]
         for ext in cogs:
             try:

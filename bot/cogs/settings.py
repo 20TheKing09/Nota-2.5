@@ -373,6 +373,40 @@ class SettingsCog(commands.Cog):
             )
             await interaction.response.send_message(embed=embed, ephemeral=True)
 
+    @config.command(name="security", description="Set security JSON config (min_account_age_days)")
+    @app_commands.describe(json_blob='Example: {"min_account_age_days": 14}')
+    @app_commands.default_permissions(administrator=True)
+    async def config_security(self, interaction: discord.Interaction, json_blob: str) -> None:
+        """Configure security settings (moved from /config command to avoid duplicate)."""
+        import json
+        if not interaction.guild:
+            return
+        
+        try:
+            data = json.loads(json_blob)
+        except json.JSONDecodeError:
+            embed = discord.Embed(title="❌ Error", description="Invalid JSON.", color=0xED4245)
+            await interaction.response.send_message(embed=embed, ephemeral=True)
+            return
+        
+        try:
+            await self.bot.db.update_guild_settings(
+                interaction.guild.id, security_config=json.dumps(data)
+            )
+            embed = discord.Embed(
+                title="✅ Security Config",
+                description=f"Configuration saved: `{json_blob[:100]}`",
+                color=0x57F287,
+            )
+            await interaction.response.send_message(embed=embed, ephemeral=True)
+        except Exception as ex:
+            embed = discord.Embed(
+                title="❌ Error",
+                description=f"Failed to save: {str(ex)[:100]}",
+                color=0xED4245,
+            )
+            await interaction.response.send_message(embed=embed, ephemeral=True)
+
     @config.command(name="reset", description="🔄 Reset all settings (DANGEROUS - requires confirmation)")
     @app_commands.default_permissions(manage_guild=True)
     async def reset_config(self, interaction: discord.Interaction) -> None:

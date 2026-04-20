@@ -59,21 +59,6 @@ class SecurityCog(commands.Cog):
             ephemeral=True,
         )
 
-    @app_commands.command(name="config", description="Set security JSON config (min_account_age_days)")
-    @app_commands.describe(json_blob='Example: {"min_account_age_days": 14}')
-    @app_commands.default_permissions(administrator=True)
-    async def config_cmd(self, interaction: discord.Interaction, json_blob: str) -> None:
-        assert interaction.guild
-        try:
-            data = json.loads(json_blob)
-        except json.JSONDecodeError:
-            await interaction.response.send_message(embed=err_embed("Error", "Invalid JSON."), ephemeral=True)
-            return
-        await self.bot.db.update_guild_settings(
-            interaction.guild.id, security_config=json.dumps(data)
-        )
-        await interaction.response.send_message(embed=ok_embed("Config", "Saved."), ephemeral=True)
-
     @app_commands.command(name="set_channel", description="Default channel for bot notices (optional)")
     @app_commands.describe(channel="Text channel")
     @app_commands.default_permissions(administrator=True)

@@ -21,6 +21,8 @@ FIXES IN THIS VERSION (v4_FIXED):
   - Added more safety checks throughout
 """
 
+from __future__ import annotations
+
 import asyncio
 import random
 from datetime import datetime, timedelta, timezone
